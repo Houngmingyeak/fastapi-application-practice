@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block header %}Welcome to {{ company_name | default("FastAPI Email Service") }}!{% endblock %}
+
+{% block content %}
+<p>Hi <strong>{{ name | default("there") }}</strong>,</p>
+<p>
+  {{ message | default("Thank you for joining us! Your account is ready and you can start exploring right away.") }}
+</p>
+{% if action_url %}
+<p>
+  <a class="btn" href="{{ action_url }}">{{ action_text | default("Get Started") }}</a>
+</p>
+{% endif %}
+<p style="margin-top: 24px;">Best regards,<br />The {{ company_name | default("FastAPI Email Service") }} Team</p>
+{% endblock %}
