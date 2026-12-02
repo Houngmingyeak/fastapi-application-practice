@@ -1,80 +1,85 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>{% block title %}{{ subject | default("Notification") }}{% endblock %}</title>
-  <style>
-    body {
-      margin: 0;
-      padding: 0;
-      background-color: #f4f6f9;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      color: #1f2937;
-    }
-    .wrapper {
-      width: 100%;
-      padding: 32px 16px;
-      box-sizing: border-box;
-    }
-    .card {
-      max-width: 600px;
-      margin: 0 auto;
-      background-color: #ffffff;
-      border-radius: 12px;
-      overflow: hidden;
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
-    }
-    .header {
-      background: linear-gradient(135deg, #2563eb, #1d4ed8);
-      color: #ffffff;
-      padding: 28px 32px;
-    }
-    .header h1 {
-      margin: 0;
-      font-size: 22px;
-      font-weight: 700;
-    }
-    .content {
-      padding: 32px;
-      line-height: 1.65;
-      font-size: 15px;
-    }
-    .btn {
-      display: inline-block;
-      margin-top: 20px;
-      padding: 12px 24px;
-      background-color: #2563eb;
-      color: #ffffff !important;
-      text-decoration: none;
-      border-radius: 8px;
-      font-weight: 600;
-    }
-    .footer {
-      background-color: #f9fafb;
-      padding: 20px 32px;
-      font-size: 12px;
-      color: #6b7280;
-      text-align: center;
-      border-top: 1px solid #e5e7eb;
-    }
-  </style>
-</head>
-<body>
-  <div class="wrapper">
-    <div class="card">
-      <div class="header">
-        <h1>{% block header %}{{ company_name | default("FastAPI Email Service") }}{% endblock %}</h1>
-      </div>
-      <div class="content">
-        {% block content %}{% endblock %}
-      </div>
-      <div class="footer">
-        {% block footer %}
-        &copy; {{ year | default("2026") }} {{ company_name | default("FastAPI Email Service") }}. All rights reserved.
-        {% endblock %}
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      {% block title %}{{ subject | default("Notification") }}{% endblock %}
+    </title>
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        background-color: #f4f6f9;
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica,
+          Arial, sans-serif;
+        color: #1f2937;
+      }
+      .wrapper {
+        width: 100%;
+        padding: 32px 16px;
+        box-sizing: border-box;
+      }
+      .card {
+        max-width: 600px;
+        margin: 0 auto;
+        background-color: #ffffff;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+      }
+      .header {
+        background: linear-gradient(135deg, #2563eb, #1d4ed8);
+        color: #ffffff;
+        padding: 28px 32px;
+      }
+      .header h1 {
+        margin: 0;
+        font-size: 22px;
+        font-weight: 700;
+      }
+      .content {
+        padding: 32px;
+        line-height: 1.65;
+        font-size: 15px;
+      }
+      .btn {
+        display: inline-block;
+        margin-top: 20px;
+        padding: 12px 24px;
+        background-color: #2563eb;
+        color: #ffffff !important;
+        text-decoration: none;
+        border-radius: 8px;
+        font-weight: 600;
+      }
+      .footer {
+        background-color: #f9fafb;
+        padding: 20px 32px;
+        font-size: 12px;
+        color: #6b7280;
+        text-align: center;
+        border-top: 1px solid #e5e7eb;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrapper">
+      <div class="card">
+        <div class="header">
+          <h1>
+            {% block header %}{{ company_name | default("FastAPI Email Service")
+            }}{% endblock %}
+          </h1>
+        </div>
+        <div class="content">{% block content %}{% endblock %}</div>
+        <div class="footer">
+          {% block footer %} &copy; {{ year | default("2026") }} {{ company_name
+          | default("FastAPI Email Service") }}. All rights reserved. {%
+          endblock %}
+        </div>
       </div>
     </div>
-  </div>
-</body>
+  </body>
 </html>
