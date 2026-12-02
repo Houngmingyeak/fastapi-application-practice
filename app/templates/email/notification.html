@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block header %}{{ title | default("System Notification") }}{% endblock %}
+
+{% block content %}
+<p>Hello <strong>{{ name | default("User") }}</strong>,</p>
+<p>{{ message | default("You have a new notification from our service.") }}</p>
+{% if details %}
+<div style="background-color: #f3f4f6; border-left: 4px solid #2563eb; padding: 12px 16px; border-radius: 4px; margin: 16px 0;">
+  {{ details }}
+</div>
+{% endif %}
+{% if action_url %}
+<p>
+  <a class="btn" href="{{ action_url }}">{{ action_text | default("View Details") }}</a>
+</p>
+{% endif %}
+{% endblock %}
